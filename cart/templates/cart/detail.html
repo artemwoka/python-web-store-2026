@@ -1,0 +1,71 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Кошик покупок — Літера{% endblock %}
+
+{% block content %}
+    <h2 class="title">Кошик покупок</h2>
+
+    <div class="table-container">
+        <table class="table is-fullwidth is-striped is-vcentered">
+            <thead>
+                <tr>
+                    <th>Фото</th>
+                    <th>Назва</th>
+                    <th>Кількість</th>
+                    <th>Видалити</th>
+                    <th class="has-text-right">Ціна за 1 од.</th>
+                    <th class="has-text-right">Сума</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                    <tr>
+                        <td>
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}"
+                                     alt="Обкладинка: {{ item.product.name }}"
+                                     width="64">
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>
+                            <form method="post"
+                                  action="{% url 'cart:cart_remove' item.product.id %}">
+                                {% csrf_token %}
+                                <button class="button is-small is-danger is-light" type="submit">
+                                    Видалити
+                                </button>
+                            </form>
+                        </td>
+                        <td class="has-text-right">{{ item.price }} грн</td>
+                        <td class="has-text-right">{{ item.total_price }} грн</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="has-text-centered">
+                            Кошик порожній.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="5" class="has-text-right">Загальна вартість кошика:</th>
+                    <th class="has-text-right">{{ cart.get_total_price }} грн</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="buttons is-justify-content-flex-end">
+        <a class="button is-light" href="{% url 'shop:product_list' %}">
+            Продовжити покупки
+        </a>
+        <button class="button is-primary" type="button" disabled>
+            Оформити замовлення
+        </button>
+    </div>
+{% endblock %}
