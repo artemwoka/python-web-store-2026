@@ -36,12 +36,27 @@
         <p class="title is-4 has-text-primary">
             {{ product.price|floatformat:2 }} грн
         </p>
+        
 
         {% if product.description %}
             <div class="content">{{ product.description|markdown }}</div>
         {% else %}
             <p class="has-text-grey">Опис товару відсутній.</p>
         {% endif %}
+        
+        <form method="post" action="{% url 'cart:cart_add' product.id %}">
+        {% csrf_token %}
+        {{ cart_product_form.override }}
+
+        <div class="field">
+            <label class="label" for="{{ cart_product_form.quantity.id_for_label }}">Кількість</label>
+            <div class="select">
+                {{ cart_product_form.quantity }}
+            </div>
+        </div>
+
+        <button class="button is-primary" type="submit">Додати до кошика</button>
+        </form>
     </section>
 </div>
 {% endblock %}

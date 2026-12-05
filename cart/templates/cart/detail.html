@@ -11,8 +11,8 @@
                 <tr>
                     <th>Фото</th>
                     <th>Назва</th>
-                    <th>Кількість</th>
-                    <th>Видалити</th>
+                    <th class="has-text-centered">Кількість</th>
+                    <th class="has-text-centered">Видалити</th>
                     <th class="has-text-right">Ціна за 1 од.</th>
                     <th class="has-text-right">Сума</th>
                 </tr>
@@ -20,7 +20,7 @@
             <tbody>
                 {% for item in cart %}
                     <tr>
-                        <td>
+                        <td class="has-text-centered">
                             {% if item.product.image %}
                                 <img src="{{ item.product.image.url }}"
                                      alt="Обкладинка: {{ item.product.name }}"
@@ -30,13 +30,13 @@
                             {% endif %}
                         </td>
                         <td>{{ item.product.name }}</td>
-                        <td>{{ item.quantity }}</td>
-                        <td>
+                        <td class="has-text-centered">{{ item.quantity }}</td>
+                        <td class="has-text-centered">
                             <form method="post"
                                   action="{% url 'cart:cart_remove' item.product.id %}">
                                 {% csrf_token %}
                                 <button class="button is-small is-danger is-light" type="submit">
-                                    Видалити
+                                    ❌
                                 </button>
                             </form>
                         </td>
