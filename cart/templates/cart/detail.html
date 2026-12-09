@@ -30,7 +30,24 @@
                             {% endif %}
                         </td>
                         <td>{{ item.product.name }}</td>
-                        <td class="has-text-centered">{{ item.quantity }}</td>
+                        <td class="has-text-centered">
+                            <form method="post"
+                                  action="{% url 'cart:cart_add' item.product.id %}">
+                                {% csrf_token %}
+                                {{ item.update_quantity_form.override }}
+                                <div class="field has-addons is-justify-content-center">
+                                    <div class="control">
+                                        {{ item.update_quantity_form.quantity }}
+                                    </div>
+                                    <div class="control">
+                                        <button class="button is-small is-primary" type="submit"
+                                                aria-label="Оновити кількість">
+                                            ✅
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </td>
                         <td class="has-text-centered">
                             <form method="post"
                                   action="{% url 'cart:cart_remove' item.product.id %}">
