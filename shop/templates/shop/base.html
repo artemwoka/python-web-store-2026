@@ -15,14 +15,19 @@
             position: absolute;
             top: -0.5rem;
             right: -0.5rem;
-            min-width: 1.25rem;
-            padding: 0 0.25rem;
-            border-radius: 9999px;
-            background: #f14668;
-            color: #fff;
-            font-size: 0.75rem;
-            line-height: 1.25rem;
-            text-align: center;
+        }
+
+        .navbar-dropdown form {
+            margin: 0;
+        }
+
+        .navbar-dropdown button.navbar-item {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -38,36 +43,32 @@
                 <div class="navbar-end">
                     {% if user.is_authenticated %}
                         <div class="navbar-item has-dropdown is-hoverable">
-                            <a class="navbar-link" href="#" aria-label="Меню користувача">
-                                {{ user.username }}
-                            </a>
+                            <button class="navbar-link" type="button">{{ user.get_username }}</button>
                             <div class="navbar-dropdown is-right">
-                                <a class="navbar-item" href="#">
-                                    Профіль
-                                </a>
-                                <form method="post" action="{% url 'logout' %}" class="navbar-item">
+                                    <a class="navbar-item" href="{% url 'password_change' %}">Профіль</a>
+                                <form method="post" action="{% url 'logout' %}">
                                     {% csrf_token %}
-                                    <button class="button is-white is-fullwidth" type="submit">Вихід</button>
+                                    <button class="navbar-item" type="submit">Вихід</button>
                                 </form>
                             </div>
                         </div>
                     {% else %}
                         <div class="navbar-item">
-                            <a class="button is-primary" href="{% url 'login' %}">
-                                Вхід
-                            </a>
+                            <a class="button is-light" href="{% url 'login' %}">Вхід</a>
+                        </div>
+                        <div class="navbar-item">
+                            <a class="button is-primary" href="{% url 'register' %}">Реєстрація</a>
                         </div>
                     {% endif %}
-                    {% if cart|length > 0 %}
-                        <div class="navbar-item">
-                            <a class="button is-light cart-button" href="{% url 'cart:cart_detail' %}"
-                               aria-label="Відкрити кошик, товарів: {{ cart|length }}" title="Кошик">
-                                <span class="icon" aria-hidden="true">
-                                    <i class="fa-solid fa-cart-shopping"></i>
-                                </span>
-                                <span class="cart-count" aria-hidden="true">{{ cart|length }}</span>
-                            </a>
-                        </div>
+                    {% if cart|length %}
+                    <div class="navbar-item">
+                        <a class="button is-light cart-button" href="{% url 'cart:cart_detail' %}" aria-label="Відкрити кошик. Кількість товарів: {{ cart|length }}" title="Кошик">
+                            <span class="icon" aria-hidden="true">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </span>
+                            <span class="tag is-danger is-rounded cart-count" aria-hidden="true">{{ cart|length }}</span>
+                        </a>
+                    </div>
                     {% endif %}
                 </div>
             </div>
@@ -86,4 +87,5 @@
         </div>
     </footer>
 </body>
+</html>
 </html>
