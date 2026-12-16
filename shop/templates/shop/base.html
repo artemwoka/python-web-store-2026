@@ -36,6 +36,28 @@
                     </a>
                 </div>
                 <div class="navbar-end">
+                    {% if user.is_authenticated %}
+                        <div class="navbar-item has-dropdown is-hoverable">
+                            <a class="navbar-link" href="#" aria-label="Меню користувача">
+                                {{ user.username }}
+                            </a>
+                            <div class="navbar-dropdown is-right">
+                                <a class="navbar-item" href="#">
+                                    Профіль
+                                </a>
+                                <form method="post" action="{% url 'logout' %}" class="navbar-item">
+                                    {% csrf_token %}
+                                    <button class="button is-white is-fullwidth" type="submit">Вихід</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="navbar-item">
+                            <a class="button is-primary" href="{% url 'login' %}">
+                                Вхід
+                            </a>
+                        </div>
+                    {% endif %}
                     {% if cart|length > 0 %}
                         <div class="navbar-item">
                             <a class="button is-light cart-button" href="{% url 'cart:cart_detail' %}"
